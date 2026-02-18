@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - DAILY DEALS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1 class="brand-name">DAILY DEALS</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="admin.html" class="nav-link active">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Admin Container -->
+    <main class="admin-main">
+        <!-- Login Section -->
+        <div id="login-section" class="login-section">
+            <div class="login-card">
+                <h2>Admin Login</h2>
+                <p class="login-subtitle">Enter admin password to access the panel</p>
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="admin-password">Admin Password</label>
+                        <input 
+                            type="password" 
+                            id="admin-password" 
+                            placeholder="Enter password" 
+                            required
+                        >
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <p class="login-hint">Default password: admin123</p>
+            </div>
+        </div>
+
+        <!-- Admin Panel Section -->
+        <div id="admin-panel" class="admin-panel" style="display: none;">
+            <div class="admin-header">
+                <h1>Admin Control Panel</h1>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+
+            <!-- Add Product Form -->
+            <div class="admin-form-section">
+                <h2>Add New Product</h2>
+                <form id="product-form" class="product-form">
+                    <div class="form-group">
+                        <label for="product-image">Product Image (URL or Upload)</label>
+                        <input 
+                            type="text" 
+                            id="product-image" 
+                            placeholder="Enter image URL or upload" 
+                            required
+                        >
+                        <div class="image-upload-helper">
+                            <button type="button" id="upload-btn" class="btn btn-small">Choose Image</button>
+                            <input type="file" id="file-input" accept="image/*" style="display: none;">
+                            <small>Or paste image URL above</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-name">Product Name</label>
+                        <input 
+                            type="text" 
+                            id="product-name" 
+                            placeholder="Enter product name" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-description">Product Description</label>
+                        <textarea 
+                            id="product-description" 
+                            placeholder="Enter product description" 
+                            rows="4"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="affiliate-link">Affiliate Link</label>
+                        <input 
+                            type="url" 
+                            id="affiliate-link" 
+                            placeholder="https://..." 
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">Add Product</button>
+                </form>
+            </div>
+
+            <!-- Success Message -->
+            <div id="success-message" class="success-message" style="display: none;">
+                <span>✓ Product added successfully!</span>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error-message" class="error-message" style="display: none;">
+                <span id="error-text">An error occurred</span>
+            </div>
+
+            <!-- Products List -->
+            <div class="admin-products-section">
+                <h2>Manage Products</h2>
+                <div id="admin-products-list" class="admin-products-list">
+                    <!-- Products will be loaded here -->
+                </div>
+                <div id="admin-no-products" class="no-products-message" style="display: none;">
+                    <p>No products added yet</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
